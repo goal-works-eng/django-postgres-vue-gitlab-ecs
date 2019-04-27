@@ -84,7 +84,7 @@ Resources:
         - Name: backend
           Essential: true
           Image: !Sub ${ECRBackendRepositoryURL}:${GitSHA}
-          Memory: 128
+          MemoryReservation: 128
           Command:
             - '/start_prod.sh'
           Environment:
@@ -142,7 +142,7 @@ Resources:
     Type: AWS::ElasticLoadBalancingV2::ListenerRule
     Properties:
       ListenerArn: !Ref Listener
-      Priority: 2
+      Priority: 3
       Conditions:
         - Field: path-pattern
           Values:

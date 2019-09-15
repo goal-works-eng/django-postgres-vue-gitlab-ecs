@@ -15,19 +15,19 @@ spec:
       containers:
         - name: backend
           imagePullPolicy: IfNotPresent
-          image: backend:11
+          image: backend:14
           command: ["daphne", "backend.asgi:application", "--bind", "0.0.0.0", "--port", "9000"]
-          # livenessProbe:
-          #   httpGet:
-          #     path: /healthz
-          #     port: 9000
-          # readinessProbe:
-          #   # an http probe
-          #   httpGet:
-          #     path: /readiness
-          #     port: 9000
-          #   initialDelaySeconds: 20
-          #   timeoutSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 9000
+          readinessProbe:
+            # an http probe
+            httpGet:
+              path: /readiness
+              port: 9000
+            initialDelaySeconds: 20
+            timeoutSeconds: 5
           ports:
           - containerPort: 9000
           env:
@@ -51,13 +51,4 @@ spec:
                 secretKeyRef:
                   name: postgres-credentials
                   key: password
-
-      #     volumeMounts:
-      #       - name: postgres-volume-mount
-      #         mountPath: /var/lib/busybox
-
-      # volumes:
-      #   - name: postgres-volume-mount
-      #     persistentVolumeClaim:
-      #       claimName: postgres-pvc
 
